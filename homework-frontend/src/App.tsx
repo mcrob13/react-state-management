@@ -1,25 +1,32 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
-import { RootState } from './store';
-import AuthForm from './components/AuthForm';
-import Chat from './components/Chat';
+import React from "react"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+import MainPage from "./components/MainPage"
+import RegisterPage from "./pages/RegisterPage"
+import LoginPage from "./pages/LoginPage"
+import ChatPage from "./pages/ChatPage"
+import ProtectedRoute from "./components/ProtectedRoute"
+import "./App.css"
 
 function App() {
-  const token = useSelector((state: RootState) => state.user.token);
-
   return (
-    <div className="App">
-      {token ? (
-        <Chat />
-      ) : (
-        <div>
-          <h1>Auth</h1>
-          <AuthForm isRegister={true} />
-          <AuthForm isRegister={false} />
-        </div>
-      )}
-    </div>
-  );
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/chat"
+            element={
+              <ProtectedRoute>
+                <ChatPage />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </div>
+    </Router>
+  )
 }
 
-export default App;
+export default App

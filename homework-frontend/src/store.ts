@@ -1,30 +1,30 @@
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
-import userReducer from './features/user/userSlice';
-import chatReducer from './features/chat/chatSlice';
-import storage from 'redux-persist/lib/storage';
-import { persistReducer, persistStore } from 'redux-persist';
+import { configureStore, combineReducers } from "@reduxjs/toolkit"
+import userReducer from "./features/user/userSlice"
+import chatReducer from "./features/chat/chatSlice"
+import storage from "redux-persist/lib/storage"
+import { persistReducer, persistStore } from "redux-persist"
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   storage,
-};
+}
 
 const rootReducer = combineReducers({
   user: userReducer,
   chat: chatReducer,
-});
+})
 
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
   reducer: persistedReducer,
-  middleware: (getDefaultMiddleware) =>
+  middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
       serializableCheck: false,
     }),
-});
+})
 
-export const persistor = persistStore(store);
+export const persistor = persistStore(store)
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch

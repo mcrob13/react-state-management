@@ -1,39 +1,100 @@
-.App {
-  text-align: center;
+.main-container,
+.auth-container,
+.chat-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow-x: hidden; /* Убираем горизонтальный скролл на уровне контейнера */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h1,
+h2 {
+  margin-bottom: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-float infinite 3s ease-in-out;
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 50px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4a4a4a, #2a2a2a);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #5a5a5a, #3a3a3a);
+}
+
+.send-btn {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+}
+
+.send-btn:hover {
+  background: linear-gradient(135deg, #66bb6a, #388e3c);
+}
+
+.error {
+  color: #ff4d4d;
+  font-size: 12px;
+}
+
+.message {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  word-break: break-word;
+  white-space: pre-wrap;
+  overflow-x: hidden; /* Убираем горизонтальный скролл для сообщений */
+}
+
+.message div {
+  margin: 0;
+  padding: 0;
+}
+
+.message p {
+  margin: 2px 0;
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .main-container,
+  .auth-container,
+  .chat-container {
+    padding: 20px;
   }
-}
 
-.App-header {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-}
-
-.App-link {
-  color: rgb(112, 76, 182);
-}
-
-@keyframes App-logo-float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-  100% {
-    transform: translateY(0px);
+  input,
+  textarea,
+  button {
+    font-size: 14px;
   }
 }

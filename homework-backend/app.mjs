@@ -1,21 +1,21 @@
-import express from 'express';
-import bodyParser from 'body-parser';
-import cors from 'cors';
-import { register, login } from './userHandlers.mjs';
-import { getAllChats, addChat } from './chatHandlers.mjs';
-import { isAuthenticated } from './auth.mjs';
-import swaggerUi from 'swagger-ui-express';
-import { swaggerSpec } from './swagger.mjs';
+import express from "express";
+import bodyParser from "body-parser";
+import cors from "cors";
+import { register, login } from "./userHandlers.mjs";
+import { getAllChats, addChat } from "./chatHandlers.mjs";
+import { isAuthenticated } from "./auth.mjs";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./swagger.mjs";
 
 export function getPort(port = 3001) {
-    return port;
+  return port;
 }
 
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 /**
  * @swagger
  * /register:
@@ -46,7 +46,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
  *      '400':
  *        description: User already exists
  */
-app.post('/register', register);
+app.post("/register", register);
 
 /**
  * @swagger
@@ -81,7 +81,7 @@ app.post('/register', register);
  *       '403':
  *         description: Username and password don't match
  */
-app.post('/login', login);
+app.post("/login", login);
 
 /**
  * @swagger
@@ -101,7 +101,7 @@ app.post('/login', login);
  *      '403':
  *        description: Forbidden
  */
-app.get('/chats', isAuthenticated, getAllChats);
+app.get("/chats", isAuthenticated, getAllChats);
 
 /**
  * @swagger
@@ -134,8 +134,8 @@ app.get('/chats', isAuthenticated, getAllChats);
  *      '403':
  *        description: Forbidden
  */
-app.post('/chats', isAuthenticated, addChat);
+app.post("/chats", isAuthenticated, addChat);
 
 app.listen(getPort(), () => {
-    console.log(`Server started at http://localhost:${getPort()}`);
+  console.log(`Server started at http://localhost:${getPort()}`);
 });

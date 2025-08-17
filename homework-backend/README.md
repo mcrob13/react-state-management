@@ -45,7 +45,7 @@ npm start
 
 ```javascript
 app.listen(getPort(3005), () => {
-    console.log(`Server started at http://localhost:${getPort(3005)}`);
+  console.log(`Server started at http://localhost:${getPort(3005)}`);
 });
 ```
 

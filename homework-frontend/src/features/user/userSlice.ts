@@ -1,78 +1,110 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
+import axios from "axios"
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = "http://localhost:3001"
 
 export const registerUser = createAsyncThunk(
-  'user/registerUser',
-  async ({ username, password }: { username: string; password: string }, { rejectWithValue }) => {
+  "user/registerUser",
+  async (
+    { name, password }: { name: string; password: string },
+    { rejectWithValue },
+  ) => {
     try {
-      const response = await axios.post(`${API_BASE}/register`, { username, password });
-      return response.data;
+      const response = await axios.post(`${API_BASE}/register`, {
+        username: name,
+        password,
+      })
+      console.log("Register response:", response.data)
+      return response.data
     } catch (error: any) {
-      return rejectWithValue(error.response.data.message);
+      console.error(
+        "Register error:",
+        error.response?.data?.message || error.message,
+      )
+      return rejectWithValue(
+        error.response?.data?.message || "Ошибка регистрации",
+      )
     }
-  }
-);
+  },
+)
 
 export const loginUser = createAsyncThunk(
-  'user/loginUser',
-  async ({ username, password }: { username: string; password: string }, { rejectWithValue }) => {
+  "user/loginUser",
+  async (
+    { name, password }: { name: string; password: string },
+    { rejectWithValue },
+  ) => {
     try {
-      const response = await axios.post(`${API_BASE}/login`, { username, password });
-      return response.data;
+      const response = await axios.post(`${API_BASE}/login`, {
+        username: name,
+        password,
+      })
+      console.log("Login response:", response.data)
+      return response.data
     } catch (error: any) {
-      return rejectWithValue(error.response.data.message);
+      console.error(
+        "Login error:",
+        error.response?.data?.message || error.message,
+      )
+      return rejectWithValue(error.response?.data?.message || "Ошибка входа")
     }
-  }
-);
+  },
+)
 
 interface UserState {
-  token: string | null;
-  username: string | null;
-  status: 'idle' | 'loading' | 'succeeded' | 'failed';
-  error: string | null;
+  token: string | null
+  name: string | null
+  status: "idle" | "loading" | "succeeded" | "failed"
+  error: string | null
 }
 
-const initialState: UserState = {
-  token: null,
-  username: null,
-  status: 'idle',
-  error: null,
-};
+const savedUser = localStorage.getItem("user")
+
+const initialState: UserState = savedUser
+  ? { ...JSON.parse(savedUser), status: "idle", error: null }
+  : { token: null, name: null, status: "idle", error: null }
 
 const userSlice = createSlice({
-  name: 'user',
+  name: "user",
   initialState,
   reducers: {
-    logout: (state) => {
-      state.token = null;
-      state.username = null;
+    logout: state => {
+      state.token = null
+      state.name = null
+      localStorage.removeItem("user")
     },
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
-      .addCase(registerUser.fulfilled, (state) => {
-        state.status = 'succeeded';
+      .addCase(registerUser.pending, state => {
+        state.status = "loading"
+      })
+      .addCase(registerUser.fulfilled, state => {
+        state.status = "succeeded"
       })
       .addCase(registerUser.rejected, (state, action) => {
-        state.status = 'failed';
-        state.error = action.payload as string;
+        state.status = "failed"
+        state.error = action.payload as string
       })
-      .addCase(loginUser.pending, (state) => {
-        state.status = 'loading';
+      .addCase(loginUser.pending, state => {
+        state.status = "loading"
       })
       .addCase(loginUser.fulfilled, (state, action) => {
-        state.status = 'succeeded';
-        state.token = action.payload.token;
-        state.username = action.meta.arg.username;
+        state.status = "succeeded"
+        state.token = action.payload.token
+        state.name = action.meta.arg.name
+
+        localStorage.setItem(
+          "user",
+          JSON.stringify({ token: state.token, name: state.name }),
+        )
       })
       .addCase(loginUser.rejected, (state, action) => {
-        state.status = 'failed';
-        state.error = action.payload as string;
-      });
+        state.status = "failed"
+        state.error = action.payload as string
+      })
   },
-});
+})
 
-export const { logout } = userSlice.actions;
-export default userSlice.reducer;
+export const { logout } = userSlice.actions
+export default userSlice.reducer
